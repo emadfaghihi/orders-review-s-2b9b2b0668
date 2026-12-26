@@ -42,3 +42,21 @@ export async function getCounts(signal?: AbortSignal) {
     cancelled: orders.filter((order) => order.status === 'cancelled').length,
   };
 }
+
+export async function startProcessing(ids: number[]) {
+  const response = await fetch('/api/orders', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids }),
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    const message =
+      body && typeof body === 'object' && 'message' in body
+        ? body.message
+        : null;
+    throw new Error(
+      typeof message === 'string' ? message : 'تغییر وضعیت سفارش‌ها انجام نشد.'
+    );
+  }
+}

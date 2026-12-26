@@ -1,0 +1,15 @@
+{
+  "name": "@orders-review-exercise/web",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "5.2.8",
+    "@orders/data-access": "0.0.1",
+    "@orders/ui": "0.0.1",
+    "@tanstack/react-query": "5.90.21",
+    "next": "15.5.21",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "zustand": "5.0.11"
+  }
+}

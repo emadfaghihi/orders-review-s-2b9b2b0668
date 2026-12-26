@@ -1,0 +1,33 @@
+span.pending,
+span.processing,
+span.cancelled {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.pending {
+  background: #fff3da;
+  color: #854c00;
+}
+.processing {
+  background: #e2f5ef;
+  color: #126049;
+}
+.cancelled {
+  background: #f9e9eb;
+  color: #9c3845;
+}
+.pending::before,
+.processing::before,
+.cancelled::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

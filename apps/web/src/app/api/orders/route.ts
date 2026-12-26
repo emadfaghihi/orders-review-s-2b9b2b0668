@@ -1,0 +1,81 @@
+import { NextResponse } from 'next/server';
+import { statuses, type Order, type Status } from '@orders/data-access';
+
+const initialOrders: Order[] = [
+  {
+    id: 101,
+    customer: 'سارا کریمی',
+    city: 'تهران',
+    date: '۵ دی، ۱۰:۴۵',
+    total: 1850000,
+    status: 'pending',
+  },
+  {
+    id: 102,
+    customer: 'امیر شریفی',
+    city: 'شیراز',
+    date: '۵ دی، ۱۰:۲۱',
+    total: 950000,
+    status: 'pending',
+  },
+  {
+    id: 103,
+    customer: 'مریم انصاری',
+    city: 'رشت',
+    date: '۵ دی، ۰۹:۵۰',
+    total: 2480000,
+    status: 'processing',
+  },
+  {
+    id: 104,
+    customer: 'رضا نادری',
+    city: 'اصفهان',
+    date: '۵ دی، ۰۹:۱۲',
+    total: 620000,
+    status: 'pending',
+  },
+  {
+    id: 105,
+    customer: 'الهام امینی',
+    city: 'تهران',
+    date: '۴ دی، ۱۷:۴۰',
+    total: 1200000,
+    status: 'cancelled',
+  },
+  {
+    id: 106,
+    customer: 'علی مرادی',
+    city: 'تبریز',
+    date: '۴ دی، ۱۵:۳۵',
+    total: 710000,
+    status: 'processing',
+  },
+  {
+    id: 107,
+    customer: 'نرگس صادقی',
+    city: 'شیراز',
+    date: '۴ دی، ۱۲:۰۵',
+    total: 3200000,
+    status: 'processing',
+  },
+];
+
+let orders = initialOrders;
+
+export function GET(request: Request) {
+  const status = new URL(request.url).searchParams.get('status');
+  if (status && !statuses.includes(status as Status)) {
+    return NextResponse.json(
+      { message: 'وضعیت نامعتبر است.' },
+      { status: 400 }
+    );
+  }
+  return NextResponse.json(
+    status ? orders.filter((order) => order.status === status) : orders
+  );
+}
+
+export function DELETE() {
+  orders = initialOrders;
+  return new Response(null, { status: 204 });
+}

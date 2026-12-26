@@ -1,0 +1,70 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from '@tanstack/react-query';
+import { getOrders, labels, orderKeys } from '@orders/data-access';
+import { StatusLabel } from '@orders/ui';
+
+const format = new Intl.NumberFormat('fa-IR');
+
+function Orders() {
+  const list = useQuery({
+    queryKey: orderKeys.list(),
+    queryFn: ({ signal }) => getOrders(undefined, signal),
+  });
+
+  if (list.isPending) return <p role="status">در حال دریافت سفارش‌ها…</p>;
+  if (list.isError)
+    return (
+      <button onClick={() => list.refetch()}>دریافت دوبارهٔ سفارش‌ها</button>
+    );
+
+  return (
+    <div className="table-wrap">
+      <table aria-label="سفارش‌ها">
+        <thead>
+          <tr>
+            <th>شماره</th>
+            <th>مشتری</th>
+            <th>شهر</th>
+            <th>زمان ثبت</th>
+            <th>مبلغ (تومان)</th>
+            <th>وضعیت</th>
+          </tr>
+        </thead>
+        <tbody>
+          {list.data.map((order) => (
+            <tr key={order.id}>
+              <td className="number">{format.format(order.id)}</td>
+              <td>{order.customer}</td>
+              <td>{order.city}</td>
+              <td>{order.date}</td>
+              <td>{format.format(order.total)}</td>
+              <td>
+                <StatusLabel tone={order.status}>
+                  {labels[order.status]}
+                </StatusLabel>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function Page() {
+  const [client] = useState(() => new QueryClient());
+  return (
+    <QueryClientProvider client={client}>
+      <main>
+        <h1>سفارش‌ها</h1>
+        <Orders />
+      </main>
+    </QueryClientProvider>
+  );
+}

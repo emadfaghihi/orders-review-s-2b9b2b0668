@@ -6,7 +6,7 @@ import {
   QueryClientProvider,
   useQuery,
 } from '@tanstack/react-query';
-import { getOrders, labels, orderKeys } from '@orders/data-access';
+import { getOrders, labels, orderKeys, type Order } from '@orders/data-access';
 import { StatusLabel } from '@orders/ui';
 
 const format = new Intl.NumberFormat('fa-IR');
@@ -23,6 +23,10 @@ function Orders() {
       <button onClick={() => list.refetch()}>دریافت دوبارهٔ سفارش‌ها</button>
     );
 
+  return <OrderTable orders={list.data} />;
+}
+
+function OrderTable({ orders }: { orders: Order[] }) {
   return (
     <div className="table-wrap">
       <table aria-label="سفارش‌ها">
@@ -37,14 +41,14 @@ function Orders() {
           </tr>
         </thead>
         <tbody>
-          {list.data.map((order) => (
+          {orders.map((order) => (
             <tr key={order.id}>
               <td className="number">{format.format(order.id)}</td>
-              <td>{order.customer}</td>
-              <td>{order.city}</td>
-              <td>{order.date}</td>
-              <td>{format.format(order.total)}</td>
-              <td>
+              <td className="customer">{order.customer}</td>
+              <td className="city">{order.city}</td>
+              <td className="time">{order.date}</td>
+              <td className="total">{format.format(order.total)}</td>
+              <td className="status">
                 <StatusLabel tone={order.status}>
                   {labels[order.status]}
                 </StatusLabel>

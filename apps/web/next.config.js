@@ -9,6 +9,7 @@ const nextConfig = {
   // Use this to set Nx-specific options
   // See: https://nx.dev/recipes/next/next-config-setup
   nx: {},
+  outputFileTracingRoot: require('node:path').resolve(__dirname, '../..'),
   devIndicators: false,
   transpilePackages: ['@orders/ui', '@orders/data-access'],
 };

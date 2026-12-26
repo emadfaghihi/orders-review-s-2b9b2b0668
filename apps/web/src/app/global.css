@@ -89,8 +89,53 @@ tr:hover td {
     font-size: 24px;
     margin-bottom: 18px;
   }
-  th,
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  tbody, table {
+    display: block;
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child {
+    border: 0;
+  }
   td {
-    padding: 14px 12px;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
+  }
+  td.customer {
+    grid-column: 2;
+    font-weight: 650;
+    font-size: 15px;
+  }
+  td.total {
+    grid-column: 2 / -1;
+    color: #355762;
+  }
+  td.total::after {
+    content: ' تومان';
+  }
+  td.status {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  td.city {
+    grid-column: 1;
+  }
+  td.time {
+    grid-column: 2 / -1;
+    color: #43616b;
   }
 }

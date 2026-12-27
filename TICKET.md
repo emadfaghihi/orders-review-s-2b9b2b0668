@@ -1,18 +1,14 @@
-<div dir="rtl">
+# Filter orders and update their status in bulk
 
-# افزودن فیلتر و تغییر وضعیت گروهی سفارش‌ها
+The operations team wants to select several pending orders and move them to **Processing** in a single action.
 
-همکار عملیات می‌خواهد چند سفارش «در انتظار» را با هم به «در حال پردازش» ببرد.
+## Acceptance criteria
 
-## معیارهای پذیرش
+1. Users can filter the list by status and select multiple pending orders. Changing the filter clears the selection.
+2. When users choose **Start processing** (شروع پردازش), show the number of selected orders and the new status. Users can confirm or cancel using the keyboard. Send the update request only after they confirm.
+3. If any selected order is no longer pending when the API receives the request, reject the entire update. The interface explains why the request failed.
+4. After a successful update, the list and the status counts reflect the saved changes without a page reload.
 
-1. کاربر بتواند فهرست را بر اساس وضعیت فیلتر کند و چند سفارش در انتظار را انتخاب کند. با تغییر فیلتر، انتخاب‌ها پاک شوند.
-2. پس از انتخاب «شروع پردازش»، تعداد سفارش‌ها و وضعیت مقصد به کاربر نمایش داده شود. کاربر بتواند با صفحه‌کلید هم تأیید کند یا منصرف شود. درخواست تغییر فقط پس از تأیید نهایی ارسال شود.
-3. اگر هنگام ثبت، حتی یک سفارش دیگر در انتظار نباشد، API کل تغییر را رد کند و رابط علت را نشان دهد.
-4. بعد از موفقیت، فهرست و شمارنده‌های وضعیت بدون بارگذاری مجدد صفحه با نتیجهٔ ثبت‌شده هم‌خوان باشند.
+## Review request
 
-## درخواست بازبینی
-
-هم‌تیمی‌ات این تغییر را با کمک یک عامل کدنویسی آماده کرده است. تیکت، تغییرات و تست‌ها را بررسی کن و حداکثر سه کامنت مهم برای نویسنده بنویس. بگو آیا تغییر آمادهٔ ادغام است و برای مهم‌ترین نظرت چطور اصلاح را تحویل می‌گیری.
-
-</div>
+A teammate used a coding agent to prepare this change. Review the implementation and its tests against the criteria above. Leave up to three comments on the pull request. Explain whether you would merge it and how you would verify the most important fix.

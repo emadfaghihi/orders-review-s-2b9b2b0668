@@ -1,17 +1,21 @@
-<div dir="rtl">
+# Project conventions and review workflow
 
-# قواعد پروژه و بازبینی
+## Where to look
 
-## مسیر کد
+- The [orders page](../apps/web/src/app/page.tsx) handles user interactions and displays the results.
+- The [data access library](../libs/data-access/src/lib/data-access.ts) defines the order types, API calls, and query keys. Use TanStack Query for server data and keep the user's selection in UI state.
+- The [UI library](../libs/ui/src/index.ts) provides shared components. Keep the UI and data access libraries independent. Import them through `@orders/ui` and `@orders/data-access` in the app.
+- The [mock API](../apps/web/src/app/api/orders/route.ts) stores the current order status. Compare its responses with what the dashboard displays.
 
-- [صفحهٔ سفارش‌ها](../apps/web/src/app/page.tsx) تعامل کاربر، وضعیت انتخاب و نمایش نتیجه را هماهنگ می‌کند.
-- [کتابخانهٔ داده](../libs/data-access/src/lib/data-access.ts) قرارداد سفارش، درخواست‌ها و کلیدهای کش را در اختیار اپ می‌گذارد. اطلاعات دریافتی از سرور در TanStack Query و انتخاب‌های کاربر در وضعیت رابط نگهداری می‌شوند.
-- [کتابخانهٔ رابط](../libs/ui/src/index.ts) اجزای مشترک را ارائه می‌کند. کتابخانه‌های رابط و داده مستقل‌اند. اپ از ورودی عمومی `@orders/ui` و `@orders/data-access` استفاده می‌کند.
-- [API آزمایشی](../apps/web/src/app/api/orders/route.ts) منبع وضعیت سفارش‌هاست. هنگام بررسی یک تغییر، رفتار رابط و پاسخ سرور را با هم مقایسه کنید.
+## Review the change
 
-## بررسی تغییر
+Use the [ticket](../TICKET.md) to check the expected behavior. On GitHub, open **Files changed** in the pull request. To inspect the same changes locally, run this command from the repository root.
 
-برای مقایسهٔ محلی از `git diff main...feature/bulk-order-processing` استفاده کنید. [تیکت](../TICKET.md) مرجع رفتار مورد انتظار است. برای اجرای تست‌ها و بررسی کیفیت از ریشهٔ مخزن این فرمان‌ها را در دسترس دارید.
+```sh
+git diff main...feature/bulk-order-processing
+```
+
+Run the checks relevant to your review from the same directory.
 
 ```sh
 npm test
@@ -20,6 +24,8 @@ npm run typecheck
 npm run build
 ```
 
-برای ثبت نتیجه، روی PR حداکثر سه نظر مهم بنویسید. در هر نظر محل تغییر، اثر آن و راه بررسی اصلاح را توضیح دهید. اگر بخشی از تیکت در diff جایی ندارد، آن را در جمع‌بندی بازبینی بیاورید. تصمیم دربارهٔ ادغام را با دلیل ثبت کنید.
+## Submit your review
 
-</div>
+Leave up to three comments on the pull request. For each issue, point to the relevant code, explain the impact on the user, and describe how to verify the fix. If a requirement is missing from the diff, mention it in your review summary.
+
+State whether you would merge the change and explain your decision.

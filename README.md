@@ -1,19 +1,13 @@
-<div dir="rtl">
+# Orders dashboard
 
-# پنل سفارش‌ها
+This Next.js app lets an operations team manage orders using sample data. The interface is in Persian. Your task is to review a proposed change that lets the team process several pending orders at once.
 
-پنل فارسی مدیریت سفارش‌ها با دادهٔ آزمایشی. هدف بازبینی این است که ببینیم همکار عملیات می‌تواند چند سفارش در انتظار را با هم پردازش کند.
+## Start here
 
-## از کجا شروع کنم؟
+1. Follow the [local setup guide](docs/local-development.md) to run the feature branch and check the sample data.
+2. Read the [ticket](TICKET.md) and compare the acceptance criteria with the behavior you see.
+3. Use the [review guide](docs/review.md) to find the relevant code, check the project conventions, and submit your review.
 
-۱. [راهنمای اجرای محلی](docs/local-development.md) را بخوانید، شاخهٔ تغییر را اجرا کنید و داده‌های شروع را بررسی کنید.
+## Before the session
 
-۲. [تیکت](TICKET.md) را بخوانید و معیارهای پذیرش را با رفتار برنامه تطبیق دهید.
-
-۳. [قواعد پروژه و تحویل بازبینی](docs/review.md) را ببینید. این راهنما محل کدها، مرز کتابخانه‌ها و روش ثبت نتیجه را توضیح می‌دهد.
-
-## پیش از جلسهٔ بازبینی
-
-پنل را برای بازبینی آماده کنید. در شروع جلسه، شاخهٔ فعال، تعداد سفارش‌های در انتظار و روشی را که برای بررسی نتیجه به کار بردید نشان دهید. اگر جایی متوقف شدید، نتیجهٔ آخرین بررسی و پرسش‌تان را همراه داشته باشید.
-
-</div>
+Be ready to show which branch you ran, how many orders are pending, and how you checked the result. If you get stuck, note the last step you completed, what you observed, and what you still need to find out.

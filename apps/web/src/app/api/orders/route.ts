@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { statuses, type Order, type Status } from '@orders/data-access';
 
-const initialOrders: Order[] = [
+const reviewOrders: Order[] = [
   {
     id: 101,
     customer: 'سارا کریمی',
@@ -60,7 +60,15 @@ const initialOrders: Order[] = [
   },
 ];
 
-let orders = initialOrders;
+function loadInitialOrders() {
+  const dataset = process.env.ORDERS_DATASET ?? 'preview';
+  if (dataset === 'review') return reviewOrders;
+  if (dataset === 'preview')
+    return reviewOrders.filter(({ id }) => [101, 103, 105].includes(id));
+  throw new Error('Invalid ORDERS_DATASET. See docs/local-development.md.');
+}
+
+let orders = loadInitialOrders();
 
 export function GET(request: Request) {
   const status = new URL(request.url).searchParams.get('status');
@@ -76,7 +84,7 @@ export function GET(request: Request) {
 }
 
 export function DELETE() {
-  orders = initialOrders;
+  orders = loadInitialOrders();
   return new Response(null, { status: 204 });
 }
 

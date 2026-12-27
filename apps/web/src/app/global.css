@@ -81,6 +81,52 @@ tr:hover td {
 .number {
   color: #43616b;
 }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filters button {
+  color: #425c65;
+  background: transparent;
+  padding: 9px 13px;
+}
+.filters button[aria-pressed='true'] {
+  background: #d9efeb;
+  color: #005b52;
+  font-weight: 650;
+}
+.filters button:hover {
+  background: #e3eeec;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin: 0;
+  cursor: pointer;
+}
+input:disabled {
+  cursor: default;
+}
+[role='alert'] {
+  color: #9c3845;
+}
+[role='status'] {
+  color: #146350;
+}
+.empty {
+  padding: 32px;
+  text-align: center;
+}
 @media (max-width: 720px) {
   main {
     margin: 26px auto;
@@ -96,7 +142,8 @@ tr:hover td {
     height: 1px;
     overflow: hidden;
   }
-  tbody, table {
+  tbody,
+  table {
     display: block;
   }
   tbody tr {
@@ -137,5 +184,13 @@ tr:hover td {
   td.time {
     grid-column: 2 / -1;
     color: #43616b;
+  }
+
+  .filters {
+    gap: 4px;
+  }
+  .filters button {
+    padding: 8px;
+    font-size: 14px;
   }
 }

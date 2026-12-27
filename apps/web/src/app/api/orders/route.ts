@@ -87,3 +87,31 @@ export function DELETE() {
   orders = loadInitialOrders();
   return new Response(null, { status: 204 });
 }
+
+export async function PATCH(request: Request) {
+  const body = await request.json().catch(() => null);
+  const ids =
+    body && typeof body === 'object' && 'ids' in body ? body.ids : null;
+  if (!Array.isArray(ids) || !ids.length || !ids.every(Number.isSafeInteger)) {
+    return NextResponse.json(
+      { message: 'شناسه‌های سفارش معتبر نیستند.' },
+      { status: 400 }
+    );
+  }
+
+  const selected = new Set<number>(ids);
+  const pending = orders.filter(
+    (order) => selected.has(order.id) && order.status === 'pending'
+  );
+  if (pending.length !== selected.size) {
+    return NextResponse.json(
+      { message: 'حداقل یک سفارش دیگر در انتظار نیست. هیچ سفارشی تغییر نکرد.' },
+      { status: 409 }
+    );
+  }
+
+  orders = orders.map((order) =>
+    selected.has(order.id) ? { ...order, status: 'processing' } : order
+  );
+  return new Response(null, { status: 204 });
+}

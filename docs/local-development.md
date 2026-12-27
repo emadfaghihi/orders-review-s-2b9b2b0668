@@ -1,10 +1,10 @@
-<div dir="rtl">
+# Run the dashboard locally
 
-# اجرای محلی پنل سفارش‌ها
+## Check out the feature branch
 
-## شاخه و ابزارها
+The default branch, `main`, shows the original order list. To review the filters and bulk action, switch to the feature branch. Use Node.js 24 and npm. The project installs Nx locally.
 
-شاخهٔ `main` فهرست اولیهٔ سفارش‌ها را دارد. برای دیدن فیلترها و عملیات گروهی، از ریشهٔ مخزن به شاخهٔ قابلیت بروید. از Node.js 24 و npm استفاده کنید. Nx با وابستگی‌های پروژه نصب می‌شود.
+Run these commands from the repository root.
 
 ```sh
 git switch feature/bulk-order-processing
@@ -12,38 +12,40 @@ node --version
 npm ci
 ```
 
-## انتخاب دادهٔ آزمایشی
+## Choose a dataset
 
-API داخل اپ Next.js اجرا می‌شود. در حالت پیش‌نمایش، سه سفارش و فقط یک سفارش در انتظار دارید. برای بازبینی عملیات گروهی، از مجموعهٔ `review` استفاده کنید. تنظیمات محلی Next.js را در پوشهٔ `apps/web` قرار دهید.
+The Next.js app serves a mock API. By default, the `preview` dataset contains three orders, with just one pending. Use the `review` dataset to test bulk updates.
 
-در اولین راه‌اندازی، از [فایل نمونه](../apps/web/.env.example) یک کپی بگیرید. اگر از قبل فایل محلی دارید، مقدار `ORDERS_DATASET=review` را در آن تنظیم کنید.
+On a fresh checkout, copy the [example configuration](../apps/web/.env.example) into the app directory.
 
 ```sh
 cp apps/web/.env.example apps/web/.env.local
 ```
 
-در PowerShell از `Copy-Item apps/web/.env.example apps/web/.env.local` استفاده کنید. فایل محلی در Git نادیده گرفته می‌شود. اگر سرور در حال اجراست، پس از تغییر تنظیمات آن را متوقف و دوباره اجرا کنید.
+In PowerShell, use `Copy-Item apps/web/.env.example apps/web/.env.local`. If the file already exists, set `ORDERS_DATASET=review` in it. Git ignores the local file.
+
+Start the development server from the repository root. If it is already running, stop it and start it again after changing the configuration.
 
 ```sh
 npm run dev
 ```
 
-## بررسی نتیجه
+## Verify the setup
 
-نشانی چاپ‌شده در ترمینال را باز کنید. در شروع بازبینی باید هفت سفارش ببینید. فیلتر «در انتظار» باید سه سفارش با شناسه‌های ۱۰۱، ۱۰۲ و ۱۰۴ نشان دهد. برای بررسی مستقل، مسیر `/api/orders?status=pending` را در همان مرورگر باز کنید.
+Open the URL printed in your terminal. The initial list should contain seven orders. Select **Pending** (در انتظار) to see orders 101, 102, and 104. To check the server response, open `/api/orders?status=pending` on the same host and port.
 
-اگر فیلترها را نمی‌بینید، شاخهٔ فعلی را با `git branch --show-current` بررسی کنید. اگر فقط یک سفارش در انتظار است، محل فایل محیطی و مقدار آن را بررسی کنید. اگر قبلاً سفارشی را تغییر داده‌اید، دادهٔ اولیه را بازگردانید.
+- If the filters are missing, run `git branch --show-current` to check the active branch.
+- If only one order is pending, check the path and value in `apps/web/.env.local`. If you already processed orders, reset the data.
+- If the list differs from the API response, check the active filter. Record what you see in the dashboard and the response before reloading the page.
 
-اگر API سه سفارش در انتظار دارد و جدول تعداد دیگری نشان می‌دهد، فیلتر فعال را بررسی کنید. پیش از بارگذاری مجدد صفحه، وضعیت جدول و پاسخ API را ثبت کنید تا بتوانید اختلاف را در بازبینی توضیح دهید.
+## Reset the sample data
 
-## بازگرداندن دادهٔ اولیه
-
-داده در حافظهٔ سرور محلی نگهداری می‌شود. برای تکرار آزمایش، درخواست زیر را به همان سرور بفرستید و صفحه را دوباره بارگذاری کنید. اگر پورت متفاوت است، نشانی را مطابق ترمینال تغییر دهید.
+The server keeps changes in memory. To repeat a scenario, send a `DELETE` request to the local API, then reload the page. Replace port 3000 with the port shown in the terminal if needed.
 
 ```sh
 curl -X DELETE http://localhost:3000/api/orders
 ```
 
-گام بعدی [خواندن تیکت](../TICKET.md) است.
+In PowerShell, use `Invoke-RestMethod -Method Delete -Uri http://localhost:3000/api/orders`.
 
-</div>
+Next, read the [ticket](../TICKET.md).
